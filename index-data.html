@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UI/UX do Caos — Data de Nascimento</title>
+  <link rel="stylesheet" href="style-data.css" />
+</head>
+<body>
+
+  <header>
+    <h1>☠ UI/UX DO CAOS ☠</h1>
+    <p>A PIOR SELEÇÃO DE DATA DE NASCIMENTO DO MUNDO &mdash; COM INDEXEDDB</p>
+  </header>
+
+  <main>
+
+    <!-- PREVIEW DA DATA MONTADA -->
+    <div class="preview-container">
+      <label>SUA DATA DE NASCIMENTO</label>
+      <div id="preview-data">DD/MM/AAAA</div>
+    </div>
+
+    <!-- ── JOGO 1: DIA ─────────────────────────────────── -->
+    <div class="jogo-card">
+      <div class="jogo-card-header">
+        <div class="jogo-numero">1</div>
+        <h2>SELECIONE O DIA</h2>
+        <span class="tag-dificuldade">⚡ IMPOSSÍVEL</span>
+      </div>
+      <p class="jogo-instrucao">
+        O botão foge do seu mouse. Quando você conseguir clicar, ele mostra um dia
+        aleatório — que muda toda vez que ele escapa. Boa sorte. 🐭
+      </p>
+      <div class="jogo-area">
+        <div id="jogo-dia">
+          <button id="btn-dia">DIA 1</button>
+          <span id="display-dia">Tente me pegar...</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── JOGO 2: MÊS ─────────────────────────────────── -->
+    <div class="jogo-card">
+      <div class="jogo-card-header">
+        <div class="jogo-numero">2</div>
+        <h2>SELECIONE O MÊS</h2>
+        <span class="tag-dificuldade">🔀 EMBARALHADO</span>
+      </div>
+      <p class="jogo-instrucao">
+        O slider vai de 1 a 12, mas os nomes dos meses estão embaralhados e mudam
+        a cada 2 segundos. O valor real é secreto. Adivinhe, confirme e reze. 🎲
+      </p>
+      <div class="jogo-area">
+        <div class="slider-wrapper">
+          <input type="range" id="slider-mes" min="1" max="12" value="6" />
+          <span id="display-mes">Mova o slider para começar...</span>
+          <button id="btn-confirmar-mes" disabled>Confirmar Mês</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── JOGO 3: ANO ─────────────────────────────────── -->
+    <div class="jogo-card">
+      <div class="jogo-card-header">
+        <div class="jogo-numero">3</div>
+        <h2>DIGITE O ANO</h2>
+        <span class="tag-dificuldade">💀 TECLADO TRAIDOR</span>
+      </div>
+      <p class="jogo-instrucao">
+        30% das teclas digitam um número errado. E com 60% de chance, o campo
+        apaga um caractere aleatório enquanto você digita. Persistência é tudo. 😈
+      </p>
+      <div class="jogo-area">
+        <div class="input-wrapper">
+          <input
+            type="text"
+            id="input-ano"
+            maxlength="4"
+            placeholder="1900–2025"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <span id="display-ano">Digite seu ano de nascimento...</span>
+          <button id="btn-confirmar-ano" disabled>Confirmar Ano</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── FEEDBACK GLOBAL ─────────────────────────────── -->
+    <div id="feedback" class="feedback"></div>
+
+    <!-- ── BOTÃO SALVAR ────────────────────────────────── -->
+    <div class="salvar-section">
+      <button id="btn-salvar" disabled>SALVAR DATA NO INDEXEDDB</button>
+      <small style="color: var(--muted); font-size: 11px; letter-spacing: 0.5px;">
+        Complete os três campos acima para desbloquear o botão de salvar.
+      </small>
+    </div>
+
+    <!-- ── HISTÓRICO INDEXEDDB ─────────────────────────── -->
+    <div id="historico"></div>
+
+  </main>
+
+  <!-- Ordem importa: db.js ANTES de controller.js -->
+  <script src="db-data.js"></script>
+  <script src="controller-data.js"></script>
+
+</body>
+</html>
